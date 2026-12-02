@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Tu opinión · Chaqueta UPF de Nosadia</title>
+<meta name="description" content="Cuéntanos cómo te va con tu Chaqueta UPF de Nosadia. Son 2 minutos y tu opinión diseña la próxima versión.">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT&family=Poppins:wght@400;500&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <a href="/" aria-label="Nosadia, inicio"><img src="/img/logo.svg" alt="Nosadia" width="148" height="77"></a>
+  <nav aria-label="Principal">
+    <a href="#encuesta">Ir a las preguntas</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO · ivory, burgundy, dusty rose -->
+<section class="hero op-hero">
+  <div class="hero-copy">
+    <p class="label">Chaqueta UPF de Nosadia · Primera edición</p>
+    <h1>Gracias por ser de las primeras.</h1>
+    <p class="lead">Tu chaqueta protege la piel antes de que el sol la toque. Cuéntanos cómo te va con ella: son 2 minutos, y tu opinión diseña la próxima versión.</p>
+    <a class="btn" href="#encuesta">Dar mi opinión</a>
+  </div>
+  <figure class="hero-figure">
+    <div class="hero-photo">
+      <img src="/img/worn-cutout.webp" width="1300" height="1581" alt="Mujer con la Chaqueta UPF de Nosadia en gris claro: levanta la visera con la mano, el panel facial está cerrado hasta la nariz y la cola de caballo sale por detrás de la capucha">
+    </div>
+    <figcaption class="small">Imagen de referencia.</figcaption>
+  </figure>
+</section>
+
+<!-- WHY · oatmeal panel, burgundy -->
+<section class="r-panel" id="sol">
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <h2 class="h2">El sol que no se siente también llega a la piel.</h2>
+      <hr class="dash">
+    </div>
+    <div class="ways">
+      <div class="stack-sm">
+        <p class="label">No se ve ni se siente</p>
+        <p>La piel siente el calor, pero no percibe la radiación ultravioleta. Por eso la protección funciona mejor cuando ya la llevas puesta.</p>
+      </div>
+      <div class="stack-sm">
+        <p class="label">Lo que más se olvida</p>
+        <p>Orejas, sienes, nuca y lados del cuello son las zonas que más se olvidan en la fotoprotección diaria.<sup><a href="#ref-1">1</a></sup> La capucha y la visera las cubren desde que te la pones.</p>
+      </div>
+      <div class="stack-sm">
+        <p class="label">En equipo con tu protector solar</p>
+        <p>La tela cubre la piel que viste. Tu protector solar cuida la piel que queda expuesta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JACKET · cocoa, ivory, oatmeal -->
+<section class="r-dark" id="chaqueta">
+  <div class="wrap stack-lg">
+    <div class="split">
+      <div class="stack">
+        <h2 class="h2">La protección está en el hilo.</h2>
+        <hr class="dash">
+      </div>
+      <div class="stack">
+        <p class="measure">Partículas minerales que bloquean UV, como el dióxido de titanio, se incorporan a la fibra al hilarla, antes de tejer. Así, la protección de tu chaqueta queda dentro del hilo y no sobre la superficie.</p>
+        <p class="small measure">Cifras de la tela principal, medidas por un laboratorio externo acreditado en julio de 2026 según la norma GB/T 18830-2009. Muestra: una prenda.</p>
+      </div>
+    </div>
+    <div class="figures">
+      <div class="figure"><strong>UPF 50+</strong><p>Valor medido: 121. La norma pide más de 40.</p></div>
+      <div class="figure"><strong>0,83&nbsp;%</strong><p>UVA que atraviesa la tela, en promedio.</p></div>
+      <div class="figure"><strong>0,66&nbsp;%</strong><p>UVB que atraviesa la tela, en promedio.</p></div>
+    </div>
+    <ul class="list op-features">
+      <li><b>Visera ancha y desmontable.</b> Sombra para frente y sienes. ¿Vas a manejar? Una cremallera y queda una capucha sencilla.</li>
+      <li><b>Panel facial microperforado.</b> Sube hasta la nariz con una cremallera y deja pasar el aire.</li>
+      <li><b>Abertura para la cola de caballo.</b> El cabello sale por detrás y la capucha se queda en su sitio.</li>
+      <li><b>Puño largo con abertura para el pulgar.</b> Cubre el dorso de la mano y deja los dedos libres.</li>
+      <li><b>Malla transpirable en los costados.</b> Liviana y fresca al tacto, para los días de calor.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SURVEY · ivory, burgundy, olive -->
+<section class="r-standard" id="encuesta">
+  <div class="wrap stack-lg op-survey">
+    <div class="stack">
+      <p class="label">2 minutos</p>
+      <h2 class="h2">Cuéntame cómo te va con ella.</h2>
+      <hr class="dash">
+      <p class="measure">Responde lo que ya sepas y deja en blanco lo demás. Leo cada respuesta. <span class="op-sign">Natalia, fundadora</span></p>
+    </div>
+
+    <form class="op-form" method="post" action="/api/opinion">
+      <fieldset>
+        <legend>¿Cuál es tu chaqueta?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="size" value="S"><span>Talla S</span></label>
+          <label class="chip"><input type="radio" name="size" value="M"><span>Talla M</span></label>
+          <label class="chip"><input type="radio" name="size" value="L"><span>Talla L</span></label>
+        </div>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="colour" value="oliva"><span>Oliva</span></label>
+          <label class="chip"><input type="radio" name="colour" value="arena"><span>Arena</span></label>
+          <label class="chip"><input type="radio" name="colour" value="salvia"><span>Salvia</span></label>
+          <label class="chip"><input type="radio" name="colour" value="gris-claro"><span>Gris claro</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>¿Cuántas veces la has usado?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="used" value="none"><span>Todavía no</span></label>
+          <label class="chip"><input type="radio" name="used" value="few"><span>1 o 2 veces</span></label>
+          <label class="chip"><input type="radio" name="used" value="many"><span>3 veces o más</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>¿Cómo te queda?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="fit" value="small"><span>Pequeña</span></label>
+          <label class="chip"><input type="radio" name="fit" value="right"><span>Perfecta</span></label>
+          <label class="chip"><input type="radio" name="fit" value="large"><span>Grande</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>¿Cómo se siente en un día de calor?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="feel" value="cool"><span>Fresca</span></label>
+          <label class="chip"><input type="radio" name="feel" value="ok"><span>Normal</span></label>
+          <label class="chip"><input type="radio" name="feel" value="warm"><span>Calurosa</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>¿Cuándo la usas? <span class="op-hint">Puedes marcar varias.</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="where" value="city"><span>A diario en la ciudad</span></label>
+          <label class="chip"><input type="checkbox" name="where" value="driving"><span>Al manejar</span></label>
+          <label class="chip"><input type="checkbox" name="where" value="sport"><span>Deporte o caminatas</span></label>
+          <label class="chip"><input type="checkbox" name="where" value="travel"><span>Paseos y viajes</span></label>
+          <label class="chip"><input type="checkbox" name="where" value="treatment"><span>Después de un tratamiento facial</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>¿Se la recomendarías a una amiga?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="recommend" value="5"><span>Seguro que sí</span></label>
+          <label class="chip"><input type="radio" name="recommend" value="4"><span>Probablemente sí</span></label>
+          <label class="chip"><input type="radio" name="recommend" value="3"><span>No estoy segura</span></label>
+          <label class="chip"><input type="radio" name="recommend" value="2"><span>Probablemente no</span></label>
+          <label class="chip"><input type="radio" name="recommend" value="1"><span>No</span></label>
+        </div>
+      </fieldset>
+
+      <div class="op-field">
+        <label for="likes">¿Qué es lo que más te gusta?</label>
+        <textarea id="likes" name="likes" rows="3" maxlength="1500"></textarea>
+      </div>
+
+      <div class="op-field">
+        <label for="change">¿Qué le cambiarías?</label>
+        <textarea id="change" name="change" rows="3" maxlength="1500"></textarea>
+      </div>
+
+      <!-- Not for people: left empty by them, filled by bots -->
+      <div class="op-trap" aria-hidden="true">
+        <label for="website">No llenes este campo</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="op-optin">
+        <label class="op-check"><input type="checkbox" name="optin" value="yes"><span><b>Quiero 20&nbsp;% de descuento en mi próxima compra</b> y recibir promociones y novedades de Nosadia por correo.</span></label>
+        <div class="op-email">
+          <div class="op-field">
+            <label for="email">Tu correo</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="nombre@correo.com">
+          </div>
+          <p class="small">Al enviar, autorizas a Nosadia a guardar tu correo y a usarlo para enviarte promociones y novedades. Puedes pedir que lo actualicemos o lo eliminemos cuando quieras: escríbenos a <a href="mailto:communications@nosadia.com">communications@nosadia.com</a>. Tu código de descuento aparece en la pantalla siguiente.</p>
+        </div>
+      </div>
+
+      <button class="btn" type="submit">Enviar mi opinión</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="inner">
+    <div class="stack">
+      <h2>Referencia</h2>
+      <ol>
+        <li id="ref-1">Faurschou A, Wulf HC. <a href="https://www.guidelines.edf.one//uploads/attachments/cl263m8d700jplajnu2zd6jfd-photodermatoses-2010-photoprotection-gl.pdf" rel="noopener">European Dermatology Guideline for the photodermatoses: 3. Photoprotection</a>.</li>
+      </ol>
+    </div>
+    <div class="stack">
+      <img src="/img/logo-ivory.svg" alt="Nosadia" width="140" height="73" loading="lazy">
+      <p>Prenda de vestir; no es un medicamento ni un dispositivo médico.</p>
+      <p><a href="mailto:communications@nosadia.com">communications@nosadia.com</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

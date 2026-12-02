@@ -4,9 +4,17 @@
 {
   "name": "nosadia",
   "compatibility_date": "2026-11-04",
+  // The script only handles the survey post (/api/opinion). Files in public/ are served without it.
+  "main": "src/index.js",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS"
   },
+  // Survey answers. No database_id: wrangler (4.45 or newer) creates the database on the first deploy
+  // and keeps it linked. If a deploy fails here, create "nosadia-opinion" in the dashboard and add its id.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "nosadia-opinion" }
+  ],
   // Custom domains nosadia.com and www.nosadia.com are set in the dashboard (Domains tab), not here.
   // The workers.dev test address is off, so the site lives at nosadia.com only.
   "workers_dev": false,

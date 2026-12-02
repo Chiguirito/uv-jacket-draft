@@ -122,3 +122,37 @@ b{font-weight:500}
 .site-foot li{scroll-margin-top:16px}
 .site-foot img{width:140px}
 
+
+/* ---- Opinion page (/opinion) and its thank-you pages ---- */
+.op-hero{padding-bottom:clamp(40px,6vw,72px)}
+.op-hero h1{font-size:clamp(2.3rem,4.6vw,3.8rem)}
+.op-hero .hero-photo{width:min(100%,380px)}
+.op-features{max-width:44em}
+.op-survey{max-width:760px}
+.op-sign{font-family:var(--serif);font-style:italic;font-size:1.1em;white-space:nowrap}
+.op-form{display:flex;flex-direction:column;gap:36px}
+.op-form fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.op-form legend,.op-field label{padding:0;margin-bottom:12px;font-size:17px;font-weight:500;line-height:1.4}
+.op-field label{display:block;margin-bottom:10px}
+.op-hint{font-size:14px;font-weight:400;color:var(--olive)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border:1px solid var(--burgundy);font-size:15px;line-height:1.3;cursor:pointer}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip:has(input:checked){background:var(--burgundy);color:var(--ivory)}
+.chip:has(input:focus-visible){outline:2px solid var(--burgundy);outline-offset:3px}
+.op-form textarea,.op-form input[type=email]{width:100%;padding:12px 14px;border:1px solid var(--burgundy);border-radius:0;background:transparent;color:var(--burgundy);font:400 16px/1.5 var(--sans)}
+.op-form textarea{resize:vertical}
+.op-form ::placeholder{color:var(--olive);opacity:.75}
+.op-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.op-optin{display:flex;flex-direction:column;gap:20px;border-top:1px solid var(--olive);padding-top:32px}
+.op-check{display:flex;gap:14px;align-items:flex-start;cursor:pointer;line-height:1.5}
+.op-check input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--burgundy)}
+/* The email field only exists once she has ticked the box, so an address never arrives without consent */
+.op-email{display:none;flex-direction:column;gap:14px}
+.op-optin:has(input[name=optin]:checked) .op-email{display:flex}
+.op-form button.btn{border:0;font:500 16px/1.4 var(--sans);cursor:pointer}
+.op-thanks-page{min-height:100vh}
+.op-thanks{max-width:760px;padding-top:clamp(24px,5vw,56px)}
+.op-code{display:flex;flex-direction:column;gap:10px;background:var(--oatmeal);padding:28px clamp(20px,4vw,36px)}
+.op-code .label{color:var(--burgundy)}
+.op-code-value{font-family:var(--serif);font-size:clamp(2.2rem,7vw,3.2rem);line-height:1.1;letter-spacing:.06em;user-select:all}
