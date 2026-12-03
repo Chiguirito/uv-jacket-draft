@@ -5,7 +5,7 @@ Working draft of a landing page, plus the survey page the hang tag's QR code ope
 Static HTML and CSS, no build step and no JavaScript in the browser. A Cloudflare Worker named `nosadia` serves `public/` as static assets at https://nosadia.com; its script `src/index.js` only receives the survey. Cloudflare redeploys it on every `git push` to `main`; `wrangler.jsonc` holds its settings, and the build log is in the dashboard under Workers & Pages → nosadia.
 
 - `public/index.html`: the landing page. A strict Content-Security-Policy blocks inline styles and scripts, so all styling lives in `public/style.css`.
-- `public/opinion.html`: survey page at `/opinion`: a short version of the landing page, then the questions. The form posts to `/api/opinion`. The email field appears only when the consent box is ticked (CSS `:has`).
+- `public/opinion.html`: survey page at `/opinion`: a short version of the landing page, then twelve questions. The form posts to `/api/opinion`. The email field appears only when the consent box is ticked (CSS `:has`).
 - `public/gracias.html`, `public/gracias-descuento.html`: thank-you pages. The second shows the discount code `OPINION20` and is shown when an email was stored.
 - `src/index.js`: checks and stores a survey post in the D1 table `opinions` (database `nosadia-opinion`, binding `DB`), then redirects to a thank-you page. It creates the table itself. No IP address is stored. Change `CONSENT_VERSION` when the consent wording changes.
 - Reading answers: Cloudflare dashboard → Storage & Databases → D1 → `nosadia-opinion` → table `opinions`, or `npx wrangler d1 execute nosadia-opinion --remote --command "select * from opinions"`.

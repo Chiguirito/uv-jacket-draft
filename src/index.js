@@ -2,7 +2,7 @@
 // Everything else is a static file from public/, served by Cloudflare before this script runs.
 // No IP address or browser details are stored. An email is stored only with the consent box ticked.
 
-const CONSENT_VERSION = "2026-12-02"; // change when the consent wording in opinion.html changes
+const CONSENT_VERSION = "2026-12-03"; // change when the consent wording in opinion.html changes
 
 const CHOICES = {
   size: ["S", "M", "L"],
@@ -10,9 +10,14 @@ const CHOICES = {
   used: ["none", "few", "many"],
   fit: ["small", "right", "large"],
   feel: ["cool", "ok", "warm"],
+  shape: ["love", "like", "ok", "dislike"],
+  price: ["low", "fair", "high", "gift"],
   recommend: ["1", "2", "3", "4", "5"],
 };
 const WHERE = ["city", "driving", "sport", "travel", "treatment"];
+const SOCIAL = ["instagram", "tiktok", "facebook", "youtube", "whatsapp"];
+// Columns added after the first version. An older table gets them on the first post that needs them.
+const ADDED = ["shape TEXT", "price TEXT", "social TEXT"];
 const MAX_BODY = 20000;
 const MAX_TEXT = 1500;
 
@@ -21,7 +26,8 @@ const TABLE = `CREATE TABLE IF NOT EXISTS opinions (
   created_at TEXT NOT NULL,
   size TEXT, colour TEXT, used TEXT, fit TEXT, feel TEXT,
   where_used TEXT, recommend INTEGER, likes TEXT, change TEXT,
-  email TEXT, consent INTEGER NOT NULL DEFAULT 0, consent_version TEXT
+  email TEXT, consent INTEGER NOT NULL DEFAULT 0, consent_version TEXT,
+  shape TEXT, price TEXT, social TEXT
 )`;
 
 const redirect = (path) => new Response(null, { status: 303, headers: { Location: path } });
@@ -83,6 +89,7 @@ async function saveOpinion(request, env) {
   const consent = form.get("optin") === "yes";
   const address = consent ? email(form) : null;
   const where = form.getAll("where").filter((v) => WHERE.includes(v));
+  const social = form.getAll("social").filter((v) => SOCIAL.includes(v));
   const row = {
     size: pick(form, "size"),
     colour: pick(form, "colour"),
@@ -94,20 +101,35 @@ async function saveOpinion(request, env) {
     likes: text(form, "likes"),
     change: text(form, "change"),
     email: address,
+    shape: pick(form, "shape"),
+    price: pick(form, "price"),
+    social: social.length ? [...new Set(social)].join(",") : null,
   };
   if (Object.values(row).every((v) => v === null)) return redirect("/opinion#encuesta");
 
-  try {
-    await env.DB.batch([
+  const insert = () =>
+    env.DB.batch([
       env.DB.prepare(TABLE),
       env.DB.prepare(
-        `INSERT INTO opinions (created_at, size, colour, used, fit, feel, where_used, recommend, likes, change, email, consent, consent_version)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO opinions (created_at, size, colour, used, fit, feel, where_used, recommend, likes, change, email, consent, consent_version, shape, price, social)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       ).bind(
         new Date().toISOString(), row.size, row.colour, row.used, row.fit, row.feel, row.where_used, row.recommend,
-        row.likes, row.change, row.email, address ? 1 : 0, address ? CONSENT_VERSION : null,
+        row.likes, row.change, row.email, address ? 1 : 0, address ? CONSENT_VERSION : null, row.shape, row.price, row.social,
       ),
     ]);
+  try {
+    try {
+      await insert();
+    } catch {
+      // Most likely a table from before the newer columns: add what is missing, then try once more.
+      for (const column of ADDED) {
+        try {
+          await env.DB.prepare(`ALTER TABLE opinions ADD COLUMN ${column}`).run();
+        } catch {}
+      }
+      await insert();
+    }
   } catch (err) {
     console.error("opinion not saved:", err && err.message);
     return message(500, "No pudimos guardar tu respuesta. Inténtalo de nuevo en un momento.");

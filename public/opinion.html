@@ -29,7 +29,7 @@
   <div class="hero-copy">
     <p class="label">Chaqueta UPF de Nosadia · Primera edición</p>
     <h1>Gracias por ser de las primeras.</h1>
-    <p class="lead">Tu chaqueta protege la piel antes de que el sol la toque. Cuéntanos cómo te va con ella: son 2 minutos, y tu opinión diseña la próxima versión.</p>
+    <p class="lead">La chaqueta de Nosadia protege tu piel antes de que el sol la toque. Cuéntanos cómo te va con ella: son 2 minutos, y tu opinión nos permite diseñar la próxima versión con base en experiencias reales. ¡Gracias!</p>
     <a class="btn" href="#encuesta">Dar mi opinión</a>
   </div>
   <figure class="hero-figure">
@@ -42,53 +42,33 @@
 
 <!-- WHY · oatmeal panel, burgundy -->
 <section class="r-panel" id="sol">
-  <div class="wrap stack-lg">
+  <div class="wrap split">
     <div class="stack">
-      <h2 class="h2">El sol que no se siente también llega a la piel.</h2>
+      <h2 class="h2">La radiación UV no se ve ni se siente.</h2>
       <hr class="dash">
     </div>
-    <div class="ways">
-      <div class="stack-sm">
-        <p class="label">No se ve ni se siente</p>
-        <p>La piel siente el calor, pero no percibe la radiación ultravioleta. Por eso la protección funciona mejor cuando ya la llevas puesta.</p>
-      </div>
-      <div class="stack-sm">
-        <p class="label">Lo que más se olvida</p>
-        <p>Orejas, sienes, nuca y lados del cuello son las zonas que más se olvidan en la fotoprotección diaria.<sup><a href="#ref-1">1</a></sup> La capucha y la visera las cubren desde que te la pones.</p>
-      </div>
-      <div class="stack-sm">
-        <p class="label">En equipo con tu protector solar</p>
-        <p>La tela cubre la piel que viste. Tu protector solar cuida la piel que queda expuesta.</p>
-      </div>
-    </div>
+    <ul class="list op-points">
+      <li>La piel siente el calor, pero no la radiación UV.</li>
+      <li>Orejas, sienes, nuca y cuello son lo que más se olvida.<sup><a href="#ref-1">1</a></sup> La capucha y la visera los cubren.</li>
+      <li>La tela cubre la piel que viste. Tu protector solar, la que queda expuesta.</li>
+    </ul>
   </div>
 </section>
 
 <!-- JACKET · cocoa, ivory, oatmeal -->
 <section class="r-dark" id="chaqueta">
   <div class="wrap stack-lg">
-    <div class="split">
-      <div class="stack">
-        <h2 class="h2">La protección está en el hilo.</h2>
-        <hr class="dash">
-      </div>
-      <div class="stack">
-        <p class="measure">Partículas minerales que bloquean UV, como el dióxido de titanio, se incorporan a la fibra al hilarla, antes de tejer. Así, la protección de tu chaqueta queda dentro del hilo y no sobre la superficie.</p>
-        <p class="small measure">Cifras de la tela principal, medidas por un laboratorio externo acreditado en julio de 2026 según la norma GB/T 18830-2009. Muestra: una prenda.</p>
-      </div>
+    <div class="stack">
+      <h2 class="h2">La protección está en el hilo.</h2>
+      <hr class="dash">
+      <p class="lead">El filtro UV va dentro de la fibra, no sobre la tela.</p>
     </div>
     <div class="figures">
       <div class="figure"><strong>UPF 50+</strong><p>Valor medido: 121. La norma pide más de 40.</p></div>
-      <div class="figure"><strong>0,83&nbsp;%</strong><p>UVA que atraviesa la tela, en promedio.</p></div>
-      <div class="figure"><strong>0,66&nbsp;%</strong><p>UVB que atraviesa la tela, en promedio.</p></div>
+      <div class="figure"><strong>0,83&nbsp;%</strong><p>UVA que atraviesa la tela.</p></div>
+      <div class="figure"><strong>0,66&nbsp;%</strong><p>UVB que atraviesa la tela.</p></div>
     </div>
-    <ul class="list op-features">
-      <li><b>Visera ancha y desmontable.</b> Sombra para frente y sienes. ¿Vas a manejar? Una cremallera y queda una capucha sencilla.</li>
-      <li><b>Panel facial microperforado.</b> Sube hasta la nariz con una cremallera y deja pasar el aire.</li>
-      <li><b>Abertura para la cola de caballo.</b> El cabello sale por detrás y la capucha se queda en su sitio.</li>
-      <li><b>Puño largo con abertura para el pulgar.</b> Cubre el dorso de la mano y deja los dedos libres.</li>
-      <li><b>Malla transpirable en los costados.</b> Liviana y fresca al tacto, para los días de calor.</li>
-    </ul>
+    <p class="small measure">Tela principal, medida por un laboratorio externo acreditado en julio de 2026 (norma GB/T 18830-2009). Muestra: una prenda.</p>
   </div>
 </section>
 
@@ -137,6 +117,16 @@
       </fieldset>
 
       <fieldset>
+        <legend>¿Cómo te parece la forma de la chaqueta?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="shape" value="love"><span>Me encanta</span></label>
+          <label class="chip"><input type="radio" name="shape" value="like"><span>Me gusta</span></label>
+          <label class="chip"><input type="radio" name="shape" value="ok"><span>Regular</span></label>
+          <label class="chip"><input type="radio" name="shape" value="dislike"><span>No es mi estilo</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
         <legend>¿Cómo se siente en un día de calor?</legend>
         <div class="chips">
           <label class="chip"><input type="radio" name="feel" value="cool"><span>Fresca</span></label>
@@ -167,6 +157,27 @@
         </div>
       </fieldset>
 
+      <fieldset>
+        <legend>Para lo que ofrece, ¿cómo te parece el precio?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="price" value="low"><span>Bajo</span></label>
+          <label class="chip"><input type="radio" name="price" value="fair"><span>Justo</span></label>
+          <label class="chip"><input type="radio" name="price" value="high"><span>Alto</span></label>
+          <label class="chip"><input type="radio" name="price" value="gift"><span>No la compré yo</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>¿En qué redes sociales te gustaría ver a Nosadia? <span class="op-hint">Puedes marcar varias.</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="social" value="instagram"><span>Instagram</span></label>
+          <label class="chip"><input type="checkbox" name="social" value="tiktok"><span>TikTok</span></label>
+          <label class="chip"><input type="checkbox" name="social" value="facebook"><span>Facebook</span></label>
+          <label class="chip"><input type="checkbox" name="social" value="youtube"><span>YouTube</span></label>
+          <label class="chip"><input type="checkbox" name="social" value="whatsapp"><span>WhatsApp</span></label>
+        </div>
+      </fieldset>
+
       <div class="op-field">
         <label for="likes">¿Qué es lo que más te gusta?</label>
         <textarea id="likes" name="likes" rows="3" maxlength="1500"></textarea>
@@ -184,7 +195,11 @@
       </div>
 
       <div class="op-optin">
-        <label class="op-check"><input type="checkbox" name="optin" value="yes"><span><b>Quiero 20&nbsp;% de descuento en mi próxima compra</b> y recibir promociones y novedades de Nosadia por correo.</span></label>
+        <div class="stack-sm">
+          <h3 class="h3">Diseñemos juntas la próxima versión.</h3>
+          <p>Todas las que se unen reciben 20&nbsp;% de descuento en su próxima compra.</p>
+        </div>
+        <label class="op-check"><input type="checkbox" name="optin" value="yes"><span><b>Quiero ser parte de este proyecto.</b> Cuéntenme por correo cómo avanza la chaqueta, con novedades y promociones de Nosadia.</span></label>
         <div class="op-email">
           <div class="op-field">
             <label for="email">Tu correo</label>
@@ -201,7 +216,11 @@
 
 </main>
 
+
 <footer class="site-foot">
+  <a class="op-top" href="#top" aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
   <div class="inner">
     <div class="stack">
       <h2>Referencia</h2>
